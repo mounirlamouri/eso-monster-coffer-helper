@@ -22,7 +22,7 @@ function Settings.Initialize()
         type        = "panel",
         name        = GetString(SI_MCH_TITLE),
         displayName = GetString(SI_MCH_TITLE),
-        author      = "mounir",
+        author      = "mawneer",
         version     = MCH.version,
         slashCommand = "/cofferconfig",
         registerForRefresh  = true,
