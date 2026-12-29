@@ -1,0 +1,74 @@
+[B]Requires:[/B] [URL="https://www.esoui.com/downloads/info2241-LibSets.html"]LibSets[/URL] — the addon will not load without it
+[B]Optional:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] — only powers the settings panel
+
+[B]AI disclosure:[/B] this addon was written with the help of an AI coding assistant (Claude). I review every change and test it in game.
+
+[SIZE="4"][B]Mystery Coffer or curated coffer — which is cheaper?[/B][/SIZE]
+
+At Glirion, Maj and Urgarlag that question is just arithmetic. The problem is
+that the arithmetic needs three numbers the game never shows you in one place:
+which sets this vendor stocks, how many shoulder variants each of those sets
+has, and how many of them you already own. Working it out by hand means paging
+through the whole stickerbook.
+
+This addon goes and gets those numbers, then does the arithmetic.
+
+[SIZE="3"][B]How it decides[/B][/SIZE]
+
+Because the goal is to collect [I]every[/I] shoulder, one new shoulder is worth
+exactly as much as any other. So both offers reduce to a single comparable
+number — [B]keys spent per new shoulder[/B]:
+
+[CODE]mystery  =  cost / P(the roll is something you don't own)
+curated  =  cost                       (P is 1 by definition)[/CODE]
+
+Buy whichever is lower. A Mystery Coffer rolls uniformly across every shoulder
+the vendor stocks, collected or not, so with [B]N[/B] shoulders on the shelf and
+[B]M[/B] still missing, P = M/N. A 1-key Mystery Coffer therefore beats an 8-key
+curated one for as long as more than an eighth of the stock is missing.
+
+It also projects the [B]whole remaining run[/B]. Mystery gets steadily worse as
+your collection fills while curated stays flat, so the cheapest strategy is
+mystery early and curated for the tail — and the addon tells you where the two
+cross:
+
+[CODE]Finish this vendor  ~55 keys the smart way (all mystery 98 / all curated 64)[/CODE]
+
+[SIZE="3"][B]Where it shows up[/B][/SIZE]
+[LIST]
+[*][B]A panel at the vendor[/B], with the verdict and every number behind it.
+[*][B]A chat line[/B] when the store opens.
+[*][B]Tooltip lines[/B] on the coffers themselves — including a warning when you
+have already completed both of a curated coffer's sets.
+[*][B]A confirmation before a purchase that isn't the best buy[/B]: buying the
+costlier coffer, or one that can only give a shoulder you already own, asks
+first, with the numbers behind it and a "Buy anyway" button. It can be turned
+off in the settings.
+[*][B]/coffer[/B] anywhere in the world, when you are nowhere near a vendor.
+[/LIST]
+
+[SIZE="3"][B]Commands[/B][/SIZE]
+[LIST]
+[*][B]/coffer[/B] — all three vendors
+[*][B]/coffer 2[/B] or [B]/coffer maj[/B] — just one of them
+[*][B]/coffer settings[/B] — the options panel
+[/LIST]
+
+[SIZE="3"][B]Where the data comes from[/B][/SIZE]
+
+Which sets each quartermaster sells comes from LibSets. Prices, and any set
+newer than LibSets' data, are read off the store window, and each curated
+coffer's two sets are read from the coffer itself. What it learns is saved
+account-wide and per server, so [B]/coffer[/B] stays accurate away from the
+vendor.
+
+Available in English and French.
+
+[SIZE="3"][B]Source and feedback[/B][/SIZE]
+
+Source, issues and pull requests:
+[URL="https://github.com/mounirlamouri/eso-monster-coffer-helper"]github.com/mounirlamouri/eso-monster-coffer-helper[/URL]
+Released under the GPL-3.0.
+
+Bug reports are welcome — especially if you find a vendor stocking a set the
+addon does not recognise.

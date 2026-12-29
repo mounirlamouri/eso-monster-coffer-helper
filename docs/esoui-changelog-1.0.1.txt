@@ -1,0 +1,10 @@
+1.0.1
+- Fixed: the key estimates could be based on only a few of a quartermaster's sets. Some sets were dropped when the store scan didn't recognise every coffer, which made the "Finish this vendor" total far too low. Every set LibSets lists is now always counted; the store scan can only add sets newer than LibSets' data.
+- Fixed: curated coffers are now read from the game's item data instead of matched by name. Each coffer covers two sets, and both are recognised. Style pages are no longer mistaken for sets.
+- Fixed: the panel could cut its text off with "..." after showing a shorter one.
+- Coffer tooltips now count the shoulders missing across both of a coffer's sets, and only warn about wasted keys when both sets are complete.
+- Prices and stock read from vendors are now saved per server, so PTS data never mixes with live. Existing data moves to the server you log in on next.
+- The manifest now requires LibSets 9040 or newer, and LibAddonMenu-2.0 43 or newer when it is installed.
+- The keybind function moved into the addon's own table; the binding itself is unchanged.
+- /coffer scan lists each coffer's sets and names other items by their type.
+- Updated for API 101051.

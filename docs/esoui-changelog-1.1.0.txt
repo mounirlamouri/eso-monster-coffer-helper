@@ -1,0 +1,2 @@
+1.1.0
+- New: a confirmation before buying a coffer that isn't the best buy. Buying the costlier of the two coffers, or a coffer that can only give a shoulder you already own, now asks first, shows the keys per new shoulder for both, and offers "Buy anyway". Works with the keyboard and gamepad stores, and can be turned off in the settings ("Confirm purchases that aren't the best buy").
