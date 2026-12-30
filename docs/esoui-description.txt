@@ -1,7 +1,7 @@
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info2241-LibSets.html"]LibSets[/URL] — the addon will not load without it
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] — only powers the settings panel
 
-[B]AI disclosure:[/B] this addon was written with the help of an AI coding assistant (Claude). I review every change and test it in game.
+[B]AI disclosure:[/B] this addon was written with the help of an AI coding assistant. I review every change and test it in game.
 
 [SIZE="4"][B]Mystery Coffer or curated coffer — which is cheaper?[/B][/SIZE]
 
