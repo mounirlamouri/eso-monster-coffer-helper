@@ -4,8 +4,8 @@ An ESO addon that answers one question at the Undaunted quartermasters: **is a
 Mystery Coffer or a curated shoulder coffer the cheaper way to finish your
 monster set collection?**
 
-![The advisor panel at Urgarlag Chief-bane: 41 of 102 shoulders collected,
-mystery coffers at 1.7 keys per new shoulder against 8 for curated, and the
+![The advisor panel at Urgarlag Chief-bane: 60 of 102 shoulders collected,
+mystery coffers at 2.4 keys per new shoulder against 8 for curated, and the
 verdict "Buy MYSTERY coffers"](img/merchant-popup.png)
 
 ## The problem
