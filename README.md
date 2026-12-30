@@ -87,6 +87,10 @@ game would compare gear, and the tooltip lines and the confirmation work the
 same way. The settings are in the game's Options menu, under Monster Coffer
 Helper.
 
+![The panel in the gamepad store at Urgarlag Chief-bane: 60 of 102 shoulders
+collected, mystery coffers at 2.4 keys per new shoulder against 8 for curated,
+and 24 keys held, good for about 8 new shoulders](img/gamepad-panel.png)
+
 ![The chat line printed as the store opens, giving the verdict and both
 per-shoulder costs in a single sentence](img/console-message.png)
 
