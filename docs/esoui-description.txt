@@ -1,8 +1,6 @@
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info2241-LibSets.html"]LibSets[/URL] — the addon will not load without it
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] — only powers the settings panel
 
-[B]AI disclosure:[/B] this addon was written with the help of an AI coding assistant. I review every change and test it in game.
-
 [SIZE="4"][B]Mystery Coffer or curated coffer — which is cheaper?[/B][/SIZE]
 
 At Glirion, Maj and Urgarlag that question is just arithmetic. The problem is
@@ -63,6 +61,8 @@ account-wide and per server, so [B]/coffer[/B] stays accurate away from the
 vendor.
 
 Available in English and French.
+
+[B]AI disclosure:[/B] this addon was written with the help of an AI coding assistant. I review every change and test it in game.
 
 [SIZE="3"][B]Source and feedback[/B][/SIZE]
 
