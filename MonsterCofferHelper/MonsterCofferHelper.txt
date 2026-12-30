@@ -24,6 +24,7 @@ Tooltips.lua
 Gamepad.lua
 Guard.lua
 Settings.lua
+GamepadSettings.lua
 MonsterCofferHelper.lua
 Bindings.xml
 

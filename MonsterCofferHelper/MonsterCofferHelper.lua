@@ -146,6 +146,7 @@ local function OnAddOnLoaded(_, addOnName)
     MCH.Store.Initialize()
     MCH.Tooltips.Initialize()
     MCH.Gamepad.Initialize()
+    MCH.GamepadSettings.Initialize()
     MCH.Guard.Initialize()
 
     EVENT_MANAGER:RegisterForEvent(MCH.name, EVENT_ITEM_SET_COLLECTION_UPDATED, OnCollectionChanged)

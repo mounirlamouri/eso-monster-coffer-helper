@@ -9,8 +9,6 @@ function Settings.Initialize()
     local LAM = LibAddonMenu2
     if not LAM then return end
 
-    local db, defaults = MCH.db, MCH.defaults
-
     Settings.panel = LAM:RegisterAddonPanel(Settings.PANEL_ID, {
         type        = "panel",
         name        = GetString(SI_MCH_TITLE),
@@ -22,14 +20,25 @@ function Settings.Initialize()
         registerForDefaults = true,
     })
 
-    LAM:RegisterOptionControls(Settings.PANEL_ID, {
+    LAM:RegisterOptionControls(Settings.PANEL_ID, Settings.Options())
+end
+
+-- Every option, in LibAddonMenu's format. GamepadSettings.lua reads the same
+-- list, without the ones marked keyboardOnly, a field of ours LAM ignores.
+function Settings.Options()
+    local db, defaults = MCH.db, MCH.defaults
+
+    return {
         { type = "header", name = GetString(SI_MCH_SET_DISPLAY) },
         {
             type = "checkbox",
             name = GetString(SI_MCH_SET_PANEL),
             tooltip = GetString(SI_MCH_SET_PANEL_TT),
             getFunc = function() return db.showPanel end,
-            setFunc = function(value) db.showPanel = value end,
+            setFunc = function(value)
+                db.showPanel = value
+                MCH.Gamepad.SetPanelShown(value)
+            end,
             default = defaults.showPanel,
         },
         {
@@ -45,7 +54,10 @@ function Settings.Initialize()
             name = GetString(SI_MCH_SET_TOOLTIPS),
             tooltip = GetString(SI_MCH_SET_TOOLTIPS_TT),
             getFunc = function() return db.tooltips end,
-            setFunc = function(value) db.tooltips = value end,
+            setFunc = function(value)
+                db.tooltips = value
+                MCH.Gamepad.Refresh()
+            end,
             default = defaults.tooltips,
         },
         {
@@ -58,6 +70,7 @@ function Settings.Initialize()
         },
         {
             type = "checkbox",
+            keyboardOnly = true,
             name = GetString(SI_MCH_SET_LOCK),
             getFunc = function() return db.lockPanel end,
             setFunc = function(value)
@@ -68,6 +81,7 @@ function Settings.Initialize()
         },
         {
             type = "button",
+            keyboardOnly = true,
             name = GetString(SI_MCH_SET_RESET_POS),
             func = function() MCH.UI.ResetPosition() end,
         },
@@ -83,10 +97,15 @@ function Settings.Initialize()
             end,
             default = defaults.maxSetsListed,
         },
-    })
+    }
 end
 
 function Settings.Open()
+    if IsInGamepadPreferredMode() then
+        MCH.GamepadSettings.Show()
+        return
+    end
+
     if LibAddonMenu2 and Settings.panel then
         LibAddonMenu2:OpenToPanel(Settings.panel)
     end

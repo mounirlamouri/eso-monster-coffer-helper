@@ -84,7 +84,8 @@ You hold 58 Undaunted Keys: about 30 new shoulders here the smart way
 
 In gamepad mode the panel takes the right side of the store screen, where the
 game would compare gear, and the tooltip lines and the confirmation work the
-same way.
+same way. The settings open from a "Monster Coffer Helper" button at the bottom
+of the store screen, or with `/coffer settings`.
 
 ![The chat line printed as the store opens, giving the verdict and both
 per-shoulder costs in a single sentence](img/console-message.png)

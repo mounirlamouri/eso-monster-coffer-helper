@@ -32,6 +32,8 @@ SOURCES = [
     os.path.join(ADDON, "Guard.lua"),
     os.path.join(ADDON, "Tooltips.lua"),
     os.path.join(ADDON, "Gamepad.lua"),
+    os.path.join(ADDON, "Settings.lua"),
+    os.path.join(ADDON, "GamepadSettings.lua"),
     os.path.join(ROOT, "tests", "advisor_test.lua"),
     os.path.join(ROOT, "tests", "store_test.lua"),
     os.path.join(ROOT, "tests", "model_test.lua"),
@@ -40,6 +42,7 @@ SOURCES = [
     os.path.join(ROOT, "tests", "format_test.lua"),
     os.path.join(ROOT, "tests", "panel_test.lua"),
     os.path.join(ROOT, "tests", "gamepad_test.lua"),
+    os.path.join(ROOT, "tests", "gamepad_settings_test.lua"),
 ]
 
 
