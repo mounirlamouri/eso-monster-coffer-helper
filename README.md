@@ -82,6 +82,10 @@ You hold 25 Undaunted Keys: about 4 new shoulders here the smart way
 - **`/coffer`** anywhere in the world for all three vendors and the total, `/coffer 2` or
   `/coffer maj` for one, `/coffer settings` for the options panel.
 
+![The "Not the best buy" confirmation: Mystery Coffers cost 2.4 keys per new
+shoulder, against 8 for the curated coffer being bought, with "Buy anyway" and
+"Cancel"](img/purchase-warning.png)
+
 In gamepad mode the panel takes the right side of the store screen, where the
 game would compare gear, and the tooltip lines and the confirmation work the
 same way. The settings are in the game's Options menu, under Monster Coffer
