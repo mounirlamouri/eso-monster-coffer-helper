@@ -1,5 +1,5 @@
 -- Exercises Model.MergeVendorSets, which decides which sets make up a
--- quartermaster's pool. It takes plain lists and calls no game API.
+-- quartermaster's pool, and Model.GetPrices. Neither calls a game API.
 --
 -- Run with: py -3 tests/run.py
 
@@ -48,6 +48,25 @@ do
     checkList("no learned list", Model.MergeVendorSets({ 2, 1 }, nil), { 1, 2 })
     checkList("no LibSets data", Model.MergeVendorSets(nil, { 5 }), { 5 })
     checkList("neither", Model.MergeVendorSets(nil, nil), {})
+end
+
+print("\nprices")
+do
+    local savedLearned = MonsterCofferHelper.learned
+    local function Prices(learned)
+        MonsterCofferHelper.learned = learned
+        local mystery, curated, known = Model.GetPrices(1)
+        return string.format("%s/%s/%s", mystery, curated, tostring(known))
+    end
+    local function checkPrices(label, learned, expected)
+        local actual = Prices(learned)
+        check(label, actual == expected, string.format("got %s, want %s", actual, expected))
+    end
+
+    checkPrices("assumed before a store has been read", nil, "1/8/false")
+    checkPrices("assumed at a vendor not visited yet", { [2] = { mysteryCost = 2, curatedCost = 9 } }, "1/8/false")
+    checkPrices("read from the store after that", { [1] = { mysteryCost = 2, curatedCost = 9 } }, "2/9/true")
+    MonsterCofferHelper.learned = savedLearned
 end
 
 print(string.format("\n%d check(s), %d failure(s)\n", checks, failures))

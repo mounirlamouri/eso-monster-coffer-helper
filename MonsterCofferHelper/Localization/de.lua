@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "Fensterposition zurücksetzen")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "Im Fenster aufgeführte Sets")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "Wie viele unvollständige Sets namentlich genannt werden, bevor der Rest nur gezählt wird.")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "Preise")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "Preise vom Händler verwenden")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "Liest die tatsächlichen Schlüsselkosten aus dem Ladenfenster und merkt sie sich. Ausschalten, um immer die Werte unten zu verwenden.")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "Kosten der mysteriösen Kassette (Schlüssel)")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "Kosten der kuratierten Kassette (Schlüssel)")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "Wird verwendet, bis das Addon den Laden des Händlers gesehen hat.")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "Angebot des Händlers")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "Angebot vom Händler verwenden")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "Ergänzt die mit LibSets gelieferte Liste um die im Laden gesehenen Sets, damit auch ein Set zählt, das neuer ist als die Daten von LibSets.")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "Alles vergessen, was bei Händlern gelesen wurde")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Monster Coffer Helper ein-/ausblenden")

@@ -115,6 +115,9 @@ end
 -- Settings earlier builds saved that nothing reads any more.
 local OBSOLETE_KEYS = {
     "model",  -- a pool model choice from a build before 1.0.0, never released
+    -- The price and stock settings, removed in 1.2.0: what the store shows is
+    -- always used, and ASSUMED_*_COST before that.
+    "useLearnedPrices", "useLearnedPools", "mysteryCost", "curatedCost",
 }
 
 local function DropObsoleteKeys(db)

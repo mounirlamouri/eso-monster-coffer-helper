@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "Restablecer la posición de la ventan
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "Conjuntos listados en la ventana")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "Cuántos conjuntos incompletos se nombran antes de resumir el resto con un número.")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "Precios")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "Usar los precios leídos del vendedor")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "Lee el coste real en llaves de la ventana de la tienda y lo recuerda. Desactívalo para usar siempre los valores de abajo.")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "Coste del cofre misterioso (llaves)")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "Coste del cofre seleccionado (llaves)")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "Valor que se usa hasta que el addon haya visto la tienda del vendedor.")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "Existencias del vendedor")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "Usar las existencias leídas del vendedor")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "Añade los conjuntos vistos en la tienda a la lista que incluye LibSets, para que cuente también un conjunto más reciente que sus datos.")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "Olvidar todo lo leído de los vendedores")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Mostrar/ocultar Monster Coffer Helper")

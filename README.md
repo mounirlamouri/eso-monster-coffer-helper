@@ -102,7 +102,7 @@ each](img/tooltip-info.png)
 | How many shoulder variants per set? | `GetItemSetCollectionPieceInfo`, filtered to `EQUIP_TYPE_SHOULDERS` |
 | Which of them do I own? | `IsItemSetCollectionSlotUnlocked` |
 | What does each curated coffer hold? | The coffer's item link (`GetItemLinkContainerSetInfo`) |
-| What do the coffers cost? | Read off the store window in Undaunted Keys, with a configurable fallback |
+| What do the coffers cost? | Read off the store window in Undaunted Keys, or 1 and 8 until the store has been seen |
 
 Reading the store means price changes, and sets newer than LibSets' data, are
 picked up on their own. What the store shows can only add to LibSets' list,

@@ -5,13 +5,6 @@ MCH.Settings = Settings
 
 Settings.PANEL_ID = "MonsterCofferHelper_Options"
 
--- Anything that changes the odds invalidates the cached pools, then redraws the
--- panel if it happens to be open, so the numbers never lag behind the setting.
-local function Recalculate()
-    MCH.Model.Invalidate()
-    MCH.UI.Refresh()
-end
-
 function Settings.Initialize()
     local LAM = LibAddonMenu2
     if not LAM then return end
@@ -89,65 +82,6 @@ function Settings.Initialize()
                 MCH.UI.Refresh()
             end,
             default = defaults.maxSetsListed,
-        },
-
-        { type = "header", name = GetString(SI_MCH_SET_PRICES) },
-        {
-            type = "checkbox",
-            name = GetString(SI_MCH_SET_LEARN),
-            tooltip = GetString(SI_MCH_SET_LEARN_TT),
-            getFunc = function() return db.useLearnedPrices end,
-            setFunc = function(value)
-                db.useLearnedPrices = value
-                Recalculate()
-            end,
-            default = defaults.useLearnedPrices,
-        },
-        {
-            type = "slider",
-            name = GetString(SI_MCH_SET_MCOST),
-            tooltip = GetString(SI_MCH_SET_COST_TT),
-            min = 1, max = 25, step = 1,
-            getFunc = function() return db.mysteryCost end,
-            setFunc = function(value)
-                db.mysteryCost = value
-                Recalculate()
-            end,
-            default = defaults.mysteryCost,
-        },
-        {
-            type = "slider",
-            name = GetString(SI_MCH_SET_CCOST),
-            tooltip = GetString(SI_MCH_SET_COST_TT),
-            min = 1, max = 50, step = 1,
-            getFunc = function() return db.curatedCost end,
-            setFunc = function(value)
-                db.curatedCost = value
-                Recalculate()
-            end,
-            default = defaults.curatedCost,
-        },
-
-        { type = "header", name = GetString(SI_MCH_SET_POOL) },
-        {
-            type = "checkbox",
-            name = GetString(SI_MCH_SET_LEARNPOOL),
-            tooltip = GetString(SI_MCH_SET_LEARNPOOL_TT),
-            getFunc = function() return db.useLearnedPools end,
-            setFunc = function(value)
-                db.useLearnedPools = value
-                Recalculate()
-            end,
-            default = defaults.useLearnedPools,
-        },
-        {
-            type = "button",
-            name = GetString(SI_MCH_SET_FORGET),
-            warning = GetString(SI_MCH_SET_LEARNPOOL_TT),
-            func = function()
-                MCH.ForgetLearned()
-                Recalculate()
-            end,
         },
     })
 end

@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "Réinitialiser la position de la fen�
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "Ensembles listés dans la fenêtre")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "Nombre d'ensembles incomplets nommés avant de résumer les autres par un total.")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "Prix")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "Utiliser les prix relevés chez le marchand")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "Lit le vrai coût en clés dans la boutique et le mémorise. Désactivez cette option pour toujours utiliser les valeurs ci-dessous.")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "Coût du coffre mystérieux (clés)")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "Coût du coffre ciblé (clés)")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "Valeur utilisée tant que l'extension n'a pas vu la boutique du marchand.")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "Stock du marchand")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "Utiliser le stock relevé chez le marchand")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "Ajoute les ensembles vus dans la boutique à la liste fournie par LibSets, pour compter un ensemble plus récent que ses données.")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "Oublier tout ce qui a été relevé chez les marchands")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Afficher/masquer Monster Coffer Helper")

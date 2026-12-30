@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "パネルの位置をリセット")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "パネルに表示するセット数")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "残りを件数にまとめる前に、未完成のセットをいくつ表示するか。")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "価格")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "商人から読み取った価格を使用")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "ストアウィンドウから実際の鍵の価格を読み取って記憶します。オフにすると常に下の値を使用します。")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "謎の貴品箱の価格（鍵）")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "厳選された貴品箱の価格（鍵）")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "アドオンが商人のストアを見るまで使われる代替値です。")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "商人の在庫")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "商人から読み取った在庫を使用")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "ストアウィンドウで見たセットを LibSets 付属のリストに追加し、LibSets のデータより新しいセットも数えるようにします。")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "商人から読み取った内容をすべて消去")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Coffer Helper の表示切替")

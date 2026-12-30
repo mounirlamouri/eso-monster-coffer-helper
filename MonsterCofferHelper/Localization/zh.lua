@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "重置面板位置")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "面板中列出的套装数")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "列出多少个未完成的套装，其余的合并为数量。")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "价格")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "使用从商人读取的价格")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "从商店窗口读取实际钥匙价格并记住。关闭后始终使用下方数值。")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "神秘宝箱价格（钥匙）")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "精选宝箱价格（钥匙）")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "在插件看到商人商店之前使用的备用值。")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "商人库存")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "使用从商人读取的库存")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "将商店窗口中看到的套装加入 LibSets 自带的列表，这样比 LibSets 数据更新的套装也会被计入。")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "忘记从商人读取的所有内容")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "切换 Coffer Helper")

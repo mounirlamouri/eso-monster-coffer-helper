@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "Сбросить положение �
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "Комплектов в панели")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "Сколько незавершённых комплектов назвать, прежде чем свести остальные к числу.")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "Цены")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "Использовать цены торговца")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "Считывает реальную цену в ключах из окна магазина и запоминает её. Выключите, чтобы всегда использовать значения ниже.")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "Цена загадочного сундука (ключи)")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "Цена специально подобранного сундука (ключи)")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "Используется, пока аддон не увидел магазин торговца.")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "Ассортимент торговца")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "Использовать ассортимент торговца")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "Добавляет комплекты из окна магазина к списку LibSets, чтобы учитывались и комплекты новее данных LibSets.")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "Забыть всё, что считано у торговцев")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Показать/скрыть Coffer Helper")

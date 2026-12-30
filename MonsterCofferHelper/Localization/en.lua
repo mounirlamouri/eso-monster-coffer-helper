@@ -67,16 +67,4 @@ ZO_CreateStringId("SI_MCH_SET_RESET_POS", "Reset panel position")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS", "Sets listed in the panel")
 ZO_CreateStringId("SI_MCH_SET_MAXSETS_TT", "How many incomplete sets to name before collapsing the rest into a count.")
 
-ZO_CreateStringId("SI_MCH_SET_PRICES", "Prices")
-ZO_CreateStringId("SI_MCH_SET_LEARN", "Use prices read from the vendor")
-ZO_CreateStringId("SI_MCH_SET_LEARN_TT", "Reads the real key cost off the store window and remembers it. Turn this off to always use the values below.")
-ZO_CreateStringId("SI_MCH_SET_MCOST", "Mystery coffer cost (keys)")
-ZO_CreateStringId("SI_MCH_SET_CCOST", "Curated coffer cost (keys)")
-ZO_CreateStringId("SI_MCH_SET_COST_TT", "Fallback used until the addon has seen the vendor's store.")
-
-ZO_CreateStringId("SI_MCH_SET_POOL", "Vendor stock")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL", "Use stock read from the vendor")
-ZO_CreateStringId("SI_MCH_SET_LEARNPOOL_TT", "Adds sets seen in the store window to the list bundled with LibSets, so a set newer than LibSets' data still counts.")
-ZO_CreateStringId("SI_MCH_SET_FORGET", "Forget everything read from vendors")
-
 ZO_CreateStringId("SI_BINDING_NAME_MCH_TOGGLE", "Toggle Coffer Helper")
