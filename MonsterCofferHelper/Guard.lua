@@ -116,9 +116,22 @@ local function OnBuyStoreItem(entryIndex, quantity)
     local reason, stop = Guard.Check(scan, result, entryIndex, quantity)
     if not reason then return false end
 
-    ZO_Dialogs_ShowPlatformDialog(DIALOG_NAME,
-        { entryIndex = entryIndex, quantity = quantity },
-        { mainTextParams = { Guard.Message(reason, result, stop, quantity or 1) } })
+    local function Ask()
+        ZO_Dialogs_ShowPlatformDialog(DIALOG_NAME,
+            { entryIndex = entryIndex, quantity = quantity },
+            { mainTextParams = { Guard.Message(reason, result, stop, quantity or 1) } })
+    end
+
+    if IsInGamepadPreferredMode() then
+        -- The gamepad store puts its own buttons and stick control back right
+        -- after BuyStoreItem returns. A gamepad dialog takes both over as it
+        -- opens, so it waits a frame for the store to finish.
+        zo_callLater(function()
+            if MCH.Store.current == scan then Ask() end
+        end, 0)
+    else
+        Ask()
+    end
     return true
 end
 

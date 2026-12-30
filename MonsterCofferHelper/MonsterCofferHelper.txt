@@ -21,6 +21,7 @@ Format.lua
 UI.xml
 UI.lua
 Tooltips.lua
+Gamepad.lua
 Guard.lua
 Settings.lua
 MonsterCofferHelper.lua

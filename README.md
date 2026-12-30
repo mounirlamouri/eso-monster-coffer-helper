@@ -82,6 +82,10 @@ You hold 58 Undaunted Keys: about 30 new shoulders here the smart way
 - **`/coffer`** anywhere in the world for all three vendors and the total, `/coffer 2` or
   `/coffer maj` for one, `/coffer settings` for the options panel.
 
+In gamepad mode the panel takes the right side of the store screen, where the
+game would compare gear, and the tooltip lines and the confirmation work the
+same way.
+
 ![The chat line printed as the store opens, giving the verdict and both
 per-shoulder costs in a single sentence](img/console-message.png)
 

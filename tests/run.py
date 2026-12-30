@@ -1,9 +1,10 @@
 """Runs the addon's Lua tests outside the game.
 
 The advisor is deliberately free of ESO API calls, so it loads into a plain Lua
-runtime with nothing stubbed. Model.lua, Store.lua, Format.lua and Guard.lua also load, because their
-API calls only happen inside functions; only their pure helpers are tested.
-The rest of what touches the game API is not covered here.
+runtime with nothing stubbed. The other files listed below also load, because
+their API calls only happen inside functions; the tests that need those calls
+stand in for the game themselves. The rest of what touches the game API is not
+covered here.
 
 Usage:  py -3 tests/run.py
 Needs:  py -3 -m pip install lupa
@@ -29,6 +30,8 @@ SOURCES = [
     os.path.join(ADDON, "Format.lua"),
     os.path.join(ADDON, "Model.lua"),
     os.path.join(ADDON, "Guard.lua"),
+    os.path.join(ADDON, "Tooltips.lua"),
+    os.path.join(ADDON, "Gamepad.lua"),
     os.path.join(ROOT, "tests", "advisor_test.lua"),
     os.path.join(ROOT, "tests", "store_test.lua"),
     os.path.join(ROOT, "tests", "model_test.lua"),
@@ -36,6 +39,7 @@ SOURCES = [
     os.path.join(ROOT, "tests", "store_scan_test.lua"),
     os.path.join(ROOT, "tests", "format_test.lua"),
     os.path.join(ROOT, "tests", "panel_test.lua"),
+    os.path.join(ROOT, "tests", "gamepad_test.lua"),
 ]
 
 

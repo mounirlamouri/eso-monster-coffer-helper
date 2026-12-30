@@ -146,6 +146,7 @@ do
     -- drops a dialog shown over another unless it can queue, so this stands in
     -- for that rule and checks the warning still reaches the player.
     local registered, hook, onScreen, queued, dropped = nil, nil, true, {}, 0
+    local gamepad, later = false, {}
     local FAKE = {
         ZO_Dialogs_RegisterCustomDialog = function(_, info) registered = info end,
         ZO_PreHook = function(_, fn) hook = fn end,
@@ -157,6 +158,8 @@ do
             end
         end,
         EVENT_MANAGER = { RegisterForEvent = function() end },
+        IsInGamepadPreferredMode = function() return gamepad end,
+        zo_callLater = function(fn) later[#later + 1] = fn end,
         GAMEPAD_DIALOGS = { BASIC = "basic" },
         GetString = function(id) return tostring(id) end,
         zo_strformat = function(format) return tostring(format) end,
@@ -180,6 +183,17 @@ do
         check("and the warning is not dropped", dropped, 0)
         check("it waits to be shown", #queued, 1)
         check("with the quantity to buy if confirmed", queued[1] and queued[1].data.quantity, 5)
+
+        gamepad = true
+        check("in the gamepad store it is held too", hook(2, 5), true)
+        check("but asked about only once the store is done", #queued, 1)
+        later[1]()
+        check("then the warning comes", #queued, 2)
+
+        hook(2, 5)
+        MCH.Store.current = nil
+        later[2]()
+        check("unless the store closed meanwhile", #queued, 2)
     end)
 
     for name in pairs(FAKE) do _G[name] = saved[name] end

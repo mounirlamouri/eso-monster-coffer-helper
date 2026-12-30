@@ -330,7 +330,11 @@ local function OnOpenStore()
     if MCH.db.chatMessage then
         MCH.Format.PrintToChat(result)
     end
-    if MCH.db.showPanel then
+    if IsInGamepadPreferredMode() then
+        -- The window would sit on top of the gamepad store.
+        MCH.UI.Hide()
+        MCH.Gamepad.OnOpenStore()
+    elseif MCH.db.showPanel then
         MCH.UI.Show(result, scan.vendorId)
     end
 end
