@@ -1,0 +1,9 @@
+1.2.0
+- New: gamepad mode. The panel shows on the right of the store screen, the coffers get the same tooltip lines as with the keyboard, and the settings have their own entry in the gamepad Options menu.
+- New: translations in German, Spanish, Russian, Simplified Chinese and Japanese, using the game's own names for the coffers. The French translation has been corrected.
+- New: the panel and /coffer show about how many keys it takes to finish all three quartermasters.
+- New: the panel shows about how many new shoulders the keys you hold will buy.
+- New: buying several coffers at once is checked as a whole. The addon asks first when you're buying more Mystery Coffers than it takes, on average, for curated ones to become cheaper, or more of a curated coffer than it has shoulders you're missing.
+- Fixed: buying several of a coffer that isn't the best buy did nothing, without showing the confirmation.
+- Changed: the price and stock settings are gone. The addon always uses what it reads from the store. Until it has seen a store, it assumes 1 key for a Mystery Coffer and 8 for a curated one, and says so. /coffer forget still discards what it has read.
+- Counts now read "1 key" instead of "1 key(s)", and decimals follow your language ("1,5" in French, for example).

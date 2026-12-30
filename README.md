@@ -50,19 +50,19 @@ tail, switching where the two per-piece costs cross. All three totals get
 reported:
 
 ```
-Finish this vendor  ~55 keys the smart way (all mystery 98 / all curated 64)
+Finish this vendor  ~54.8 keys the smart way (all mystery 97.8 / all curated 64)
 
-All vendors  ~140 keys for the 52 missing shoulders
+All vendors  ~399.9 keys for the 89 missing shoulders
 ```
 
-The All vendors line, at the bottom of the panel, adds up the smart-way estimate for all three quartermasters,
-so it answers "how many keys to get everything". It only appears while some of
+The All vendors line, at the bottom of the panel, adds up the smart-way estimate
+for all three quartermasters, so it answers "how many keys to get everything". It only appears while some of
 the missing shoulders are at another vendor.
 
 The same sums turn the keys you hold into shoulders:
 
 ```
-You hold 58 Undaunted Keys: about 30 new shoulders here the smart way
+You hold 25 Undaunted Keys: about 4 new shoulders here the smart way
 ```
 
 ## Where it shows up
@@ -128,7 +128,10 @@ Or copy the `MonsterCofferHelper` folder into
 Requires [LibSets](https://www.esoui.com/downloads/info2241-LibSets.html)
 (AddOnVersion 9040 or newer).
 [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)
-(43 or newer) is optional and only powers the settings panel.
+(43 or newer) is optional and only powers the settings panel in keyboard mode.
+
+Available in English, French, German, Spanish, Russian, Simplified Chinese and
+Japanese.
 
 ## Tests
 
