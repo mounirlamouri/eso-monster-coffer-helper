@@ -35,10 +35,7 @@ function Settings.Options()
             name = GetString(SI_MCH_SET_PANEL),
             tooltip = GetString(SI_MCH_SET_PANEL_TT),
             getFunc = function() return db.showPanel end,
-            setFunc = function(value)
-                db.showPanel = value
-                MCH.Gamepad.SetPanelShown(value)
-            end,
+            setFunc = function(value) db.showPanel = value end,
             default = defaults.showPanel,
         },
         {
@@ -54,10 +51,7 @@ function Settings.Options()
             name = GetString(SI_MCH_SET_TOOLTIPS),
             tooltip = GetString(SI_MCH_SET_TOOLTIPS_TT),
             getFunc = function() return db.tooltips end,
-            setFunc = function(value)
-                db.tooltips = value
-                MCH.Gamepad.Refresh()
-            end,
+            setFunc = function(value) db.tooltips = value end,
             default = defaults.tooltips,
         },
         {

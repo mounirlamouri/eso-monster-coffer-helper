@@ -18,6 +18,7 @@ end
 local MCH = MonsterCofferHelper
 
 local dialogInfo, shown, released = nil, 0, 0
+local menuEntry, explanation
 local gamepad = true
 local color = { UnpackRGB = function() return 1, 1, 1 end }
 local function Nothing() end
@@ -26,7 +27,15 @@ local FAKE = {
     GAMEPAD_DIALOGS = { PARAMETRIC = "parametric" },
     ZO_GAMEPAD_COMPONENT_COLORS = { UNSELECTED_INACTIVE = color, SELECTED_ACTIVE = color },
     SCREEN_NARRATION_MANAGER = { QueueDialog = Nothing, RegisterDialogDropdown = Nothing },
-    EVENT_MANAGER = { RegisterForEvent = Nothing },
+    SETTING_PANEL_ACCOUNT = 1,
+    ZO_GAMEPAD_OPTIONS_CATEGORY_SORT_ORDER = { 100 },
+    ZO_GamepadEntryData = { New = function(_, text)
+        return { text = text, SetIconTintOnSelection = Nothing }
+    end },
+    GAMEPAD_OPTIONS = { RegisterCustomCategory = function(_, entry) menuEntry = entry end },
+    GAMEPAD_TOOLTIPS = { LayoutTextBlockTooltip = function(_, _, text) explanation = text end },
+    ZO_GenericGamepadDialog_ShowTooltip = Nothing,
+    ZO_GenericGamepadDialog_HideTooltip = function() explanation = nil end,
     GetString = function(id) return tostring(id) end,
     IsInGamepadPreferredMode = function() return gamepad end,
     ZO_Dialogs_RegisterCustomDialog = function(_, info) dialogInfo = info end,
@@ -46,8 +55,10 @@ local FAKE = {
     end,
 }
 -- String ids are plain globals in the game; here each stands for its name.
+FAKE.SI_MCH_TITLE = "Monster Coffer Helper"
 for _, id in ipairs({ "PANEL", "CHAT", "TOOLTIPS", "CONFIRM", "LOCK", "RESET_POS", "MAXSETS", "DISPLAY" }) do
     FAKE["SI_MCH_SET_" .. id] = id
+    FAKE["SI_MCH_SET_" .. id .. "_TT"] = id .. " explained"
 end
 
 local function Dropdown()
@@ -74,19 +85,20 @@ for name, value in pairs(FAKE) do
     _G[name] = value
 end
 local savedDb, savedUI = MCH.db, MCH.UI
-local savedShown, savedRefresh = MCH.Gamepad.SetPanelShown, MCH.Gamepad.Refresh
 
 local ok, err = pcall(function()
-    local panelShown, redraws = nil, 0
+    local redraws = 0
     MCH.db = { showPanel = true, chatMessage = true, tooltips = true, confirmPurchases = true,
                lockPanel = false, maxSetsListed = 6 }
     MCH.UI = { Refresh = function() redraws = redraws + 1 end }
-    MCH.Gamepad.SetPanelShown = function(value) panelShown = value end
-    MCH.Gamepad.Refresh = function() redraws = redraws + 1 end
 
     MCH.GamepadSettings.Initialize()
 
     print("\nthe gamepad settings")
+    check("are in the Options menu", menuEntry.text, "Monster Coffer Helper")
+    check("after Add-Ons", menuEntry.sortOrder > 101, true)
+    menuEntry.callback()
+    check("and open from there", shown, 1)
     local entries, names = dialogInfo.parametricList, {}
     for i, entry in ipairs(entries) do names[i] = entry.text or entry.header end
     check("list what applies to the gamepad store", table.concat(names, ","),
@@ -112,7 +124,6 @@ local ok, err = pcall(function()
     check("a checkbox starts at the saved value", control.checkBox.checked, true)
     Press()
     check("pressing it saves the change", MCH.db.showPanel, false)
-    check("and the store's panel follows", panelShown, false)
     Press()
     check("pressing again turns it back on", MCH.db.showPanel, true)
 
@@ -120,6 +131,9 @@ local ok, err = pcall(function()
     Press()
     check("each checkbox has its own setting", MCH.db.confirmPurchases, false)
     check("and leaves the others alone", MCH.db.chatMessage and MCH.db.tooltips, true)
+
+    dialogInfo.parametricListOnSelectionChangedCallback(dialog, nil, target.data)
+    check("the selected one is explained", explanation, "CONFIRM explained")
 
     print("\nthe number of sets")
     redraws = 0
@@ -139,15 +153,14 @@ local ok, err = pcall(function()
     dialogInfo.onHidingCallback(dialog)
     check("with its list closed too", dropdown.deactivated, 1)
     MCH.Settings.Open()
-    check("/coffer settings opens it in gamepad mode", shown, 1)
+    check("/coffer settings opens it in gamepad mode", shown, 2)
     gamepad = false
     MCH.Settings.Open()
-    check("but not in keyboard mode", shown, 1)
+    check("but not in keyboard mode", shown, 2)
 end)
 
 for name in pairs(FAKE) do _G[name] = saved[name] end
 MCH.db, MCH.UI = savedDb, savedUI
-MCH.Gamepad.SetPanelShown, MCH.Gamepad.Refresh = savedShown, savedRefresh
 if not ok then error(err, 0) end
 
 print(string.format("\n%d check(s), %d failure(s)\n", checks, failures))

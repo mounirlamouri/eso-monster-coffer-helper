@@ -93,7 +93,7 @@ end
 function BuyTab:UpdatePreview(itemData)
     right.lines = (itemData and comparable) and { "worn item" } or {}
 end
-local buyTab = setmetatable({ list = list, keybindStripDescriptor = {} }, BuyTab)
+local buyTab = setmetatable({ list = list }, BuyTab)
 FAKE.STORE_WINDOW_GAMEPAD = { components = { buyTab } }
 
 local saved = {}
@@ -121,14 +121,6 @@ local ok, err = pcall(function()
     MCH.Model.GetVendorName = function() return "Urgarlag" end
 
     Gamepad.Initialize()
-
-    print("\nthe settings button")
-    local button = buyTab.keybindStripDescriptor[1]
-    check("is on the Buy tab", button and button.keybind, "UI_SHORTCUT_TERTIARY")
-    check("is hidden at any other merchant", button.visible(), false)
-    MCH.Store.current = {}
-    check("shows at a quartermaster", button.visible(), true)
-    MCH.Store.current = nil
 
     print("\nopening a store")
     -- The game draws its store first; our scan comes after.

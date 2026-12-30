@@ -106,12 +106,7 @@ end
 -- The game opens its store before our scan runs, so by now the first item's
 -- tooltip is on screen without our lines.
 function Gamepad.OnOpenStore()
-    Gamepad.SetPanelShown(MCH.db.showPanel)
-end
-
--- For the setting: takes effect at once when the gamepad store is open.
-function Gamepad.SetPanelShown(shown)
-    panelShown = shown
+    panelShown = MCH.db.showPanel
     Gamepad.Refresh()
 end
 
@@ -119,7 +114,8 @@ end
 -- anywhere else, where there is no gamepad store to show it in.
 function Gamepad.Toggle()
     if not buyTab or not MCH.Store.current or not IsInGamepadPreferredMode() then return false end
-    Gamepad.SetPanelShown(not panelShown)
+    panelShown = not panelShown
+    Gamepad.Refresh()
     return true
 end
 
@@ -131,13 +127,4 @@ function Gamepad.Initialize()
     ZO_Tooltip[PANEL_LAYOUT] = LayoutPanel
     ZO_PostHook(buyTab, "OnSelectedItemChanged", OnSelectedItemChanged)
     ZO_PostHook(buyTab, "UpdatePreview", OnUpdatePreview)
-
-    -- The Buy tab's own buttons are Buy, Back, Repair All and Preview, so this
-    -- one is free. The game asks `visible` again each time the selection moves.
-    table.insert(buyTab.keybindStripDescriptor, {
-        name     = GetString(SI_MCH_TITLE),
-        keybind  = "UI_SHORTCUT_TERTIARY",
-        callback = function() MCH.GamepadSettings.Show() end,
-        visible  = function() return MCH.Store.current ~= nil end,
-    })
 end

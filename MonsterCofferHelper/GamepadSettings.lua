@@ -8,12 +8,13 @@ MCH.GamepadSettings = GamepadSettings
 --------------------------------------------------------------------------------
 --
 -- On PC, LibAddonMenu's panel only exists in the keyboard menus. In gamepad
--- mode the same options, taken from Settings.Options, show in the game's own
--- gamepad options dialog. It opens from a button on the quartermaster's Buy tab
--- and from /coffer settings.
+-- mode the same options, taken from Settings.Options, get their own entry in the
+-- game's Options menu, next to Add-Ons. It opens a dialog, and so does
+-- /coffer settings.
 --------------------------------------------------------------------------------
 
 local DIALOG_NAME = "MONSTER_COFFER_HELPER_SETTINGS"
+local ICON = "EsoUI/Art/LFG/Gamepad/gp_LFG_menuIcon_normalDungeon.dds"
 
 local function CheckboxEntry(option)
     return {
@@ -32,6 +33,7 @@ local function CheckboxEntry(option)
             callback = function(dialog)
                 ZO_GamepadCheckBoxTemplate_OnClicked(dialog.entryList:GetTargetControl())
             end,
+            tooltip = option.tooltip,
             narrationText = ZO_GetDefaultParametricListToggleNarrationText,
         },
     }
@@ -75,6 +77,7 @@ local function DropdownEntry(option)
             callback = function(dialog)
                 dialog.entryList:GetTargetControl().dropdown:Activate()
             end,
+            tooltip = option.tooltip,
             narrationText = ZO_GetDefaultParametricListDropdownNarrationText,
         },
     }
@@ -109,22 +112,35 @@ local function CloseDropdowns(dialog)
     dialog.dropdowns = nil
 end
 
+-- The selected option's explanation, beside the dialog.
+local function ShowTooltip(dialog, _, data)
+    if data and data.tooltip then
+        GAMEPAD_TOOLTIPS:LayoutTextBlockTooltip(GAMEPAD_LEFT_DIALOG_TOOLTIP, data.tooltip)
+        ZO_GenericGamepadDialog_ShowTooltip(dialog)
+    else
+        ZO_GenericGamepadDialog_HideTooltip(dialog)
+    end
+end
+
 function GamepadSettings.Show()
     ZO_Dialogs_ShowGamepadDialog(DIALOG_NAME)
 end
 
--- The store can close by itself, when the player is attacked for one, and an
--- open dialog would keep the sticks from moving the character.
-local function OnCloseStore()
-    ZO_Dialogs_ReleaseAllDialogsOfName(DIALOG_NAME)
+local function AddToOptionsMenu()
+    local entry = ZO_GamepadEntryData:New(GetString(SI_MCH_TITLE), ICON)
+    entry:SetIconTintOnSelection(true)
+    -- Add-Ons is one after Account. Entries with the same order sort by name.
+    entry.sortOrder = ZO_GAMEPAD_OPTIONS_CATEGORY_SORT_ORDER[SETTING_PANEL_ACCOUNT] + 2
+    entry.callback = GamepadSettings.Show
+    GAMEPAD_OPTIONS:RegisterCustomCategory(entry)
 end
 
 function GamepadSettings.Initialize()
-    EVENT_MANAGER:RegisterForEvent(MCH.name .. "GamepadSettings", EVENT_CLOSE_STORE, OnCloseStore)
     ZO_Dialogs_RegisterCustomDialog(DIALOG_NAME, {
         gamepadInfo    = { dialogType = GAMEPAD_DIALOGS.PARAMETRIC },
         setup          = Setup,
         parametricList = BuildEntries(MCH.Settings.Options()),
+        parametricListOnSelectionChangedCallback = ShowTooltip,
         -- Pressing a button changes an option; only Back closes the dialog.
         blockDialogReleaseOnPress = true,
         buttons = {
@@ -147,4 +163,5 @@ function GamepadSettings.Initialize()
         onHidingCallback = CloseDropdowns,
         noChoiceCallback = CloseDropdowns,
     })
+    AddToOptionsMenu()
 end
