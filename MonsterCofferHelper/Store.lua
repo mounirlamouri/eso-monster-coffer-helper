@@ -66,7 +66,7 @@ local function IdentifyByStock(setIds)
 end
 
 local function IdentifyByName()
-    local npcName = zo_strlower(zo_strformat(SI_UNIT_NAME, GetUnitName("interact") or ""))
+    local npcName = zo_strlower(zo_strformat(SI_UNIT_NAME, GetUnitName("interact")))
     if npcName == "" then return nil end
 
     for _, vendorId in ipairs(MCH.VENDOR_IDS) do

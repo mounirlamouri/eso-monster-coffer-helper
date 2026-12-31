@@ -6,7 +6,7 @@
 ## Description: At the Undaunted quartermasters, works out whether a Mystery Coffer or a curated shoulder coffer is the cheaper way to finish your monster set collection.
 ## SavedVariables: MonsterCofferHelper_Data
 ## DependsOn: LibSets>=9040
-## OptionalDependsOn: LibAddonMenu-2.0>=43
+## OptionalDependsOn: LibAddonMenu-2.0
 ## IsLibrary: false
 
 # English first so it stays the fallback for any string a translation misses.
