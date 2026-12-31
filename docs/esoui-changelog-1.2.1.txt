@@ -1,0 +1,2 @@
+1.2.1
+- Fixed: the manifest asked for a minimum version of LibAddonMenu, which is an optional library and can't have one. Nothing changes in game.
